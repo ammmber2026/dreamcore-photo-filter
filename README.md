@@ -1,10 +1,57 @@
 # 梦核滤镜 · Dreamcore Photo Filter
 
-**把今天拍的照片，调成记忆里某个夏天的样子。**
+**简体中文**　·　[English](./README.en.md)
 
-让树荫透出一点青，把晚霞染成淡紫，远处像隔着一层薄雾。这里整理了 **41 项中英对照的调色参数**，可以交给支持图片编辑的 AI，也可以在 Lightroom 里手动调整。
+**把今天拍的照片，调成记忆里的样子。**
 
-[查看完整参数](./SKILL.md)　·　[跳到使用方法](#使用方法)
+草地透出一点青，晚霞染上淡紫，雪夜里亮着的灯多了一圈柔光。用同一套 **41 项调色参数**，试试晴天、黄昏和夜色里的梦核效果。
+
+[快速开始](#quickstart)　·　[看 6 组对比](#before--after)　·　[完整参数](./SKILL.md)　·　[Lightroom 调色](#使用方法)
+
+## Quickstart
+
+### 复制一行命令，装到 Codex
+
+准备好 Node.js 22.20 或更高版本和 Git，在项目目录打开终端，复制运行下面这行命令。
+
+```bash
+npx skills add ammmber2026/dreamcore-photo-filter --skill dreamcore-photo-filter -a codex -y
+```
+
+在同一项目里新开对话，上传照片，发送下面这句话。
+
+```text
+用 $dreamcore-photo-filter 给这张照片加梦核滤镜。保留原构图和画幅，只调整光影、色彩和颗粒，直接输出调色后的照片。
+```
+
+这条命令把参数装到当前项目，修图需要工具支持图片编辑。使用其他 Agent 时，去掉 `-a codex -y`，再按提示选择工具。
+
+<details>
+<summary><strong>免安装 · 展开复制完整参数，直接发给修图 AI</strong></summary>
+
+上传一张照片，复制下面整段文字一起发送。
+
+```text
+请按以下梦核滤镜参数为照片调色，输出一张与原图比例相同的照片。
+保留原有构图、人物、物体和文字，只调整光影、色彩和质感。
+让阴影透亮，明亮处带一点淡紫，保留细腻的胶片颗粒。
+
+光线  曝光 +0.60，对比度 -30，高光 -54，阴影 +34，白色色阶 +13，黑色色阶 +78
+色彩  相对色温 -8，色调 +5，自然饱和度 +46，饱和度 +49
+效果  纹理 0，清晰度 -57，去朦胧 -22，晕影 0，颗粒 72
+颜色混合（依次为色相、饱和度、明亮度）
+红    +5    -9     0
+橙   +13   -13     0
+黄    -6    +6    -9
+绿     0   +26     0
+青   +10   +14     0
+蓝     0   -13   +11
+紫     0   +15     0
+洋红 +18    -3     0
+高光分级  色相 286，饱和度 19
+```
+
+</details>
 
 ## Before / After
 
@@ -24,23 +71,41 @@
 
 看树下的影子和后排的树林。近处的草地亮了起来，远处的树林泛着青色，树梢的轮廓也柔和了许多。
 
-> 两组 After 均由 AI 参考参数和场景光线调色，局部细节可能变化。用 Lightroom 手动调节时，效果会随原片曝光和白平衡而变化。
+### 03　海边 · 红色贩卖机
+
+| Before · 调色前 | After · 梦核效果 |
+| :---: | :---: |
+| ![蓝调时刻，红色贩卖机立在海边的草丛里](./coast-before.jpg) | ![海面上方浮出一带粉紫，贩卖机照亮了黄绿色的草](./coast-after.jpg) |
+
+沿着海平线看，原本连成一片的蓝色分出了层次。天边泛紫，海水依然深蓝，红色机身一下就跳了出来。
+
+### 04　雪地 · 一盏暖灯
+
+| Before · 调色前 | After · 梦核效果 |
+| :---: | :---: |
+| ![白色贩卖机夹在两座建筑之间，顶上盖着厚雪](./snow-before.jpg) | ![雪顶透出淡紫，橘粉色的灯光落在机身前的积雪上](./snow-after.jpg) |
+
+同样是贩卖机，这次看它脚下的雪。灯光从暖白变成柔和的橘粉，越往外，雪色越接近天空的蓝。
+
+### 05　公路旅店 · 半轮月亮
+
+| Before · 调色前 | After · 梦核效果 |
+| :---: | :---: |
+| ![半轮月亮挂在汽车旅店的招牌上方，路边停着覆雪的车](./motel-before.jpg) | ![旅店招牌泛起橙红色光晕，粉紫的暮色映在车顶和雪堆上](./motel-after.jpg) |
+
+从右侧屋脊往上看，粉色慢慢融进蓝紫色的天空。前景雪堆接住了这点粉，背光处还看得见雪的起伏。
+
+### 06　雪夜 · 街角便利店
+
+| Before · 调色前 | After · 梦核效果 |
+| :---: | :---: |
+| ![大雪斜落在街角的便利店前，路口亮着红灯](./lawson-before.jpg) | ![深蓝夜色里，便利店的蓝色灯箱和暖色橱窗照亮了斜飞的雪](./lawson-after.jpg) |
+
+看灯箱上方斜飞的雪。深蓝的夜色衬出一条条淡紫色的雪线，橱窗和车灯的暖光一路铺到街面上。
+
+> 六组 After 均由 AI 参考同一套参数调色，招牌小字、雪花等局部细节可能变化。用 Lightroom 手动调节时，效果会随原片曝光和白平衡而变化。
 
 ## 使用方法
-
-### 让 AI 调色
-
-上传照片，把 [SKILL.md](./SKILL.md) 里的参数复制给支持图片编辑的 AI，再附上这句话。
-
-> 请按这套梦核滤镜参数为照片调色，保留原有构图、人物和物体。让阴影透亮，高光带一点淡紫，保留胶片颗粒。只调整影调、色彩和质感，输出一张与原图比例相同的照片。
-
-**经常使用 Agent Skills？** 如果电脑已安装 Node.js 和 Git，可以在项目目录运行下面的命令，按提示选择支持的工具。
-
-```bash
-npx skills add ammmber2026/dreamcore-photo-filter
-```
-
-安装后，在支持图片编辑的工具中上传照片并指定 `dreamcore-photo-filter`。这个 Skill 提供调色参数，实际修图由所用工具完成。
 
 ### 在 Lightroom 里手动调色
 
@@ -61,4 +126,4 @@ npx skills add ammmber2026/dreamcore-photo-filter
 
 ---
 
-原作摄影　[**Tetiana Sapon** · 迈阿密](https://unsplash.com/photos/red-and-white-lifeguard-tower-on-a-beach-at-sunset-uT1UNHbd7UA)　/　[**IRa Kang** · 济州岛](https://unsplash.com/photos/a-lone-tree-stands-in-a-green-meadow-OFDraN5xJ1o)　·　[Unsplash License](https://unsplash.com/license)
+案例 01–02 原作摄影　[**Tetiana Sapon** · 迈阿密](https://unsplash.com/photos/red-and-white-lifeguard-tower-on-a-beach-at-sunset-uT1UNHbd7UA)　/　[**IRa Kang** · 济州岛](https://unsplash.com/photos/a-lone-tree-stands-in-a-green-meadow-OFDraN5xJ1o)　·　[Unsplash License](https://unsplash.com/license)
